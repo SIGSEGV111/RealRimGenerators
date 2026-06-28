@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<RecipeDef>
+		<defName>RR_MakeChemfuelFromOrganicsBulk</defName>
+		<label>make chemfuel from organics x10</label>
+		<description>Process ten times the normal amount of organic feedstock into chemfuel in one batch. Most of the work time represents the chemical reaction inside the refinery vessel; loading more material into the machine does not make that reaction take longer.</description>
+		<jobString>Refining bulk chemfuel from organics.</jobString>
+		<effectWorking>Cremate</effectWorking>
+		<soundWorking>Recipe_Cremate</soundWorking>
+		<workAmount>2500</workAmount>
+		<workSpeedStat>UnskilledLaborSpeed</workSpeedStat>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
+		<ingredients>
+			<li>
+				<filter>
+					<categories>
+						<li>Foods</li>
+						<li>PlantMatter</li>
+					</categories>
+					<disallowedThingDefs>
+						<li>Hay</li>
+					</disallowedThingDefs>
+					<disallowedCategories>
+						<li>FoodMeals</li>
+					</disallowedCategories>
+				</filter>
+				<count>35</count>
+			</li>
+		</ingredients>
+		<fixedIngredientFilter>
+			<categories>
+				<li>Foods</li>
+				<li>PlantMatter</li>
+			</categories>
+			<disallowedThingDefs>
+				<li>Hay</li>
+			</disallowedThingDefs>
+			<disallowedCategories>
+				<li>FoodMeals</li>
+			</disallowedCategories>
+		</fixedIngredientFilter>
+		<defaultIngredientFilter>
+			<categories>
+				<li>FoodRaw</li>
+			</categories>
+			<disallowedCategories>
+				<li>MeatRaw</li>
+				<li>AnimalProductRaw</li>
+			</disallowedCategories>
+		</defaultIngredientFilter>
+		<products>
+			<Chemfuel>350</Chemfuel>
+		</products>
+		<recipeUsers>
+			<li>BiofuelRefinery</li>
+		</recipeUsers>
+	</RecipeDef>
+
+</Defs>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<ThingDef ParentName="ResourceBase">
+		<defName>RR_SemiconductorPane</defName>
+		<label>semiconductor pane</label>
+		<description>A processed semiconductor panel made from purified silicon-bearing materials and conductive contacts. It is suitable for simple photovoltaic assemblies and other basic electrical devices.</description>
+		<thingCategories>
+			<li>Manufactured</li>
+		</thingCategories>
+		<graphicData>
+			<texPath>Things/Item/Resource/RR_SemiconductorPane</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+		</graphicData>
+		<statBases>
+			<MarketValue>12</MarketValue>
+			<Mass>0.08</Mass>
+			<WorkToMake>300</WorkToMake>
+		</statBases>
+		<tradeTags>
+			<li>IndustrialBasic</li>
+		</tradeTags>
+	</ThingDef>
+</Defs>

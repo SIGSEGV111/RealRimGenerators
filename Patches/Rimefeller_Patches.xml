@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Small piston generator: one medium engine, two alternators, realistic 90 kW-class electrical output. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]</xpath>
+		<match Class="PatchOperationSequence">
+			<success>Always</success>
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/costList</xpath>
+					<value>
+						<costList>
+							<Steel>50</Steel>
+							<ComponentIndustrial>1</ComponentIndustrial>
+							<Chemfuel>10</Chemfuel>
+							<EngineMedium>1</EngineMedium>
+							<VVE_CarAlternator>2</VVE_CarAlternator>
+						</costList>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
+						<value><basePowerConsumption>-82000</basePowerConsumption></value>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/comps/li[basePowerConsumption and FuelRate]/FuelRate</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/comps/li[basePowerConsumption and FuelRate]/FuelRate</xpath>
+						<value><FuelRate>10800</FuelRate></value>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/statBases/PowerPlantMaxPowerOuput</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/statBases/PowerPlantMaxPowerOuput</xpath>
+						<value><PowerPlantMaxPowerOuput>82000</PowerPlantMaxPowerOuput></value>
+					</match>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/ThingDef[defName = "FuelPowerplant"]/statBases</xpath>
+						<value><PowerPlantMaxPowerOuput>82000</PowerPlantMaxPowerOuput></value>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Large piston generator: two 300 hp truck-class engines, eight alternators, realistic electrical output. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]</xpath>
+		<match Class="PatchOperationSequence">
+			<success>Always</success>
+			<operations>
+				<li Class="PatchOperationReplace">
+					<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/costList</xpath>
+					<value>
+						<costList>
+							<Steel>400</Steel>
+							<ComponentIndustrial>2</ComponentIndustrial>
+							<Chemfuel>50</Chemfuel>
+							<EngineHeavy>2</EngineHeavy>
+							<VVE_CarAlternator>8</VVE_CarAlternator>
+						</costList>
+					</value>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
+						<value><basePowerConsumption>-400000</basePowerConsumption></value>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/comps/li[basePowerConsumption and FuelRate]/FuelRate</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/comps/li[basePowerConsumption and FuelRate]/FuelRate</xpath>
+						<value><FuelRate>45000</FuelRate></value>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/statBases/PowerPlantMaxPowerOuput</xpath>
+					<match Class="PatchOperationReplace">
+						<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/statBases/PowerPlantMaxPowerOuput</xpath>
+						<value><PowerPlantMaxPowerOuput>400000</PowerPlantMaxPowerOuput></value>
+					</match>
+					<nomatch Class="PatchOperationAdd">
+						<xpath>/Defs/ThingDef[defName = "LargeFuelPowerplant"]/statBases</xpath>
+						<value><PowerPlantMaxPowerOuput>400000</PowerPlantMaxPowerOuput></value>
+					</nomatch>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- scale-up production and storage capacity -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "CrudeCracker"]/comps/li[@Class = "Rimefeller.CompProperties_CrudeCracker"]/ProducedPerSecond</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "CrudeCracker"]/comps/li[@Class = "Rimefeller.CompProperties_CrudeCracker"]/ProducedPerSecond</xpath>
+			<value><ProducedPerSecond>5</ProducedPerSecond></value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "FuelStorage"]/comps/li[@Class = "Rimefeller.CompProperties_StorageTank"]/StorageCap</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "FuelStorage"]/comps/li[@Class = "Rimefeller.CompProperties_StorageTank"]/StorageCap</xpath>
+			<value><StorageCap>180000</StorageCap></value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "OilStorage"]/comps/li[@Class = "Rimefeller.CompProperties_StorageTank"]/StorageCap</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "OilStorage"]/comps/li[@Class = "Rimefeller.CompProperties_StorageTank"]/StorageCap</xpath>
+			<value><StorageCap>250000</StorageCap></value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName = "OilWell"]/comps/li[@Class = "Rimefeller.CompProperties_OilDerrick"]</xpath>
+		<value><ShallowCapacity>4000</ShallowCapacity></value>
+	</Operation>
+	<Operation Class="PatchOperationAdd">
+		<xpath>/Defs/ThingDef[defName = "DeepOilWell"]/comps/li[@Class = "Rimefeller.CompProperties_OilDerrick"]</xpath>
+		<value><DeepCapacity>8000</DeepCapacity></value>
+	</Operation>
+
+	<!-- reduce market value of chemfuel -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "Chemfuel"]/statBases/MarketValue</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "Chemfuel"]/statBases/MarketValue</xpath>
+			<value><MarketValue>0.36</MarketValue></value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "Chemfuel"]/statBases</xpath>
+			<value><MarketValue>0.36</MarketValue></value>
+		</nomatch>
+	</Operation>
+</Patch>

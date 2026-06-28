@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<FuelStorage>燃料储量：{0}/{1}单位</FuelStorage>
+	<TotalFuelStorage>管道系统燃料储量：{0}单位</TotalFuelStorage>
+	<OilStorage>石油储量：{0} / {1}单位</OilStorage>
+	<OilWellCapacity>油井流量：{0} 单位/天</OilWellCapacity>
+	<TotalOilStorage>管道系统石油储量：{0} 单位 ({1})</TotalOilStorage>
+	<PipedOilPumpCapacity>管道流量：{0} 单位/天</PipedOilPumpCapacity>
+	<FuelPowerplantUsage>燃料消耗：{0} 单位/天</FuelPowerplantUsage>
+</LanguageData>

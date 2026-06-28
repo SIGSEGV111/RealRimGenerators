@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<FuelStorage>Stockage de carburant: {0} / {1} unités</FuelStorage>
+	<TotalFuelStorage>Stockage de carburant canalisé: {0} unités</TotalFuelStorage>
+	<OilStorage>Stockage du pétrole: {0} / {1} unités</OilStorage>
+	<OilWellCapacity>Capacité de puits: {0} unités/jour</OilWellCapacity>
+	<TotalOilStorage>Stockage du pétrole par canalisation: {0} unités ({1})</TotalOilStorage>
+	<PipedOilPumpCapacity>Capacité canalisée: {0} unités/jour</PipedOilPumpCapacity>
+	<FuelPowerplantUsage>Utilisation de carburant: {0} unités/jour</FuelPowerplantUsage>
+</LanguageData>

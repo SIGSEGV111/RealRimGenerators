@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<FuelStorage>Kraftstofftank: {0} / {1} Einheiten</FuelStorage>
+	<TotalFuelStorage>Kraftstoffspeicher: {0} Einheiten</TotalFuelStorage>
+	<OilStorage>Öltank: {0} / {1} Einheiten</OilStorage>
+	<OilWellCapacity>Ölquellenkapazität: {0} Einheiten/Tag</OilWellCapacity>
+	<TotalOilStorage>Ölspeicher: {0} Einheiten ({1})</TotalOilStorage>
+	<PipedOilPumpCapacity>Leitungskapazität: {0} Einheiten/Tag</PipedOilPumpCapacity>
+	<FuelPowerplantUsage>Kraftstoffverbrauch: {0} Einheiten/Tag</FuelPowerplantUsage>
+</LanguageData>

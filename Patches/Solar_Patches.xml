@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Vanilla solar generator: use Glass when Open The Windows + Glass+Lights are present, otherwise GlassPane. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/costList</xpath>
+			<value>
+				<costList>
+					<Steel>80</Steel>
+					<RR_SemiconductorPane>16</RR_SemiconductorPane>
+					<Glass>16</Glass>
+					<ComponentIndustrial>1</ComponentIndustrial>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/costList</xpath>
+			<value>
+				<costList>
+					<Steel>80</Steel>
+					<RR_SemiconductorPane>16</RR_SemiconductorPane>
+					<GlassPane>16</GlassPane>
+					<ComponentIndustrial>1</ComponentIndustrial>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
+			<value>
+				<basePowerConsumption>-3200</basePowerConsumption>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
+			<value>
+				<PowerPlantMaxPowerOuput>3200</PowerPlantMaxPowerOuput>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/statBases</xpath>
+			<value>
+				<PowerPlantMaxPowerOuput>3200</PowerPlantMaxPowerOuput>
+			</value>
+		</nomatch>
+	</Operation>
+
+	<!-- Expanded Roofing / scalable solar roofing: match glass type to active glass mod. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "RoofSolarFraming"]/costList</xpath>
+			<value>
+				<costList>
+					<Steel>5</Steel>
+					<RR_SemiconductorPane>1</RR_SemiconductorPane>
+					<Glass>1</Glass>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "RoofSolarFraming"]/costList</xpath>
+			<value>
+				<costList>
+					<Steel>5</Steel>
+					<RR_SemiconductorPane>1</RR_SemiconductorPane>
+					<GlassPane>1</GlassPane>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+
+</Patch>

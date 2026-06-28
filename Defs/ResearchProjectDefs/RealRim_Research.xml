@@ -1,0 +1,32 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+
+	<ResearchProjectDef>
+		<defName>RR_Alternators</defName>
+		<label>alternators and motors</label>
+		<description>Study practical rotating electrical machinery: alternators, starter motors, pump motors, and the control gear that ties them together. This research covers how mechanical power and electricity can be converted into one another, enabling vehicle electrical systems, motor-driven pumps, and engine-powered generator sets.</description>
+		<baseCost>500</baseCost>
+		<techLevel>Industrial</techLevel>
+		<prerequisites>
+			<li>BiofuelRefining</li>
+		</prerequisites>
+		<researchViewX>6.20</researchViewX>
+		<researchViewY>1.10</researchViewY>
+		</ResearchProjectDef>
+
+
+	<ResearchProjectDef>
+		<defName>RR_Generators</defName>
+		<label>generators</label>
+		<description>Design practical stationary generator sets built from engines, alternators, and simple control gear. This research covers the mechanical and electrical basics needed to turn heat or chemfuel into reliable colony power.</description>
+		<baseCost>2000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<prerequisites>
+			<li>Electricity</li>
+			<li>Smithing</li>
+		</prerequisites>
+		<researchViewX>7.20</researchViewX>
+		<researchViewY>2.10</researchViewY>
+	</ResearchProjectDef>
+
+</Defs>

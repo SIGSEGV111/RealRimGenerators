@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<FuelStorage>Fuel Storage: {0} / {1} units</FuelStorage>
+	<TotalFuelStorage>Piped Fuel Storage: {0} units</TotalFuelStorage>
+	<OilStorage>Oil Storage: {0} / {1} units</OilStorage>
+	<OilWellCapacity>Well Capacity: {0} units/day</OilWellCapacity>
+	<TotalOilStorage>Piped Oil Storage: {0} units ({1})</TotalOilStorage>
+	<PipedOilPumpCapacity>Piped Capacity: {0} units/day</PipedOilPumpCapacity>
+	<FuelPowerplantUsage>Fuel usage: {0} units/day</FuelPowerplantUsage>
+</LanguageData>

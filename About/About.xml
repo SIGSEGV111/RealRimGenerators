@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ModMetaData>
+	<name>[RealRim] Energy &amp; Generators</name>
+	<author>SIGSEGV11</author>
+	<packageId>sigsegv111.realrim.chemfuel</packageId>
+	<supportedVersions>
+		<li>1.6</li>
+	</supportedVersions>
+	<description>[RealRim] Energy &amp; Generators is a broad rebalance of RimWorld's early industrial power infrastructure.
+
+It rebuilds generators, alternators, motors, batteries, and related research around more explicit machinery. Vanilla power generation, Engine Industries engines, solar equipment, Dubs Skylights glass, Expanded Roofing solar roofing, and Vanilla Vehicles Expanded alternators are reworked into a more coherent progression, and if Dubs Rimefeller is loaded the mod also scales up its chemfuel and oil infrastructure while replacing liter-based UI labels with neutral unit labels.</description>
+	<modDependencies>
+		<li>
+			<packageId>Aoba.Motorization.Engine</packageId>
+			<displayName>Engine Industries</displayName>
+		</li>
+		<li>
+			<packageId>OskarPotocki.VanillaVehiclesExpanded</packageId>
+			<displayName>Vanilla Vehicles Expanded</displayName>
+		</li>
+		<li>
+			<packageId>Owlchemist.SimpleChains.Steel</packageId>
+			<displayName>Simple Chains: Steel</displayName>
+		</li>
+			<li>
+			<packageId>Dubwise.DubsSkylights</packageId>
+			<displayName>Dubs Skylights</displayName>
+		</li>
+	</modDependencies>
+	<loadAfter>
+		<li>Dubwise.DubsSkylights</li>
+		<li>Mlie.ExpandedRoofing</li>
+		<li>NanoCE.GlassLights</li>
+		<li>Owlchemist.Windows</li>
+		<li>JPT.OpenTheWindows</li>
+		<li>Mlie.SoilRelocationFramework</li>
+		<li>UdderlyEvelyn.SoilRelocation</li>
+		<li>Mlie.ConsistentMapStone</li>
+		<li>UdderlyEvelyn.ConsistentMapStone</li>
+	</loadAfter>
+	<forceLoadAfter>
+		<li>Aoba.Motorization.Engine</li>
+		<li>OskarPotocki.VanillaVehiclesExpanded</li>
+		<li>Owlchemist.SimpleChains.Steel</li>
+		<li>Dubwise.Rimefeller</li>
+		<li>Dubwise.DubsBadHygiene</li>
+		<li>Dubwise.DubsSkylights</li>
+		<li>Mlie.ExpandedRoofing</li>
+		<li>NanoCE.GlassLights</li>
+		<li>Owlchemist.Windows</li>
+		<li>JPT.OpenTheWindows</li>
+		<li>Mlie.SoilRelocationFramework</li>
+		<li>UdderlyEvelyn.SoilRelocation</li>
+		<li>Mlie.ConsistentMapStone</li>
+		<li>UdderlyEvelyn.ConsistentMapStone</li>
+	</forceLoadAfter>
+</ModMetaData>

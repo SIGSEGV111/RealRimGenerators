@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<FuelStorage>Топлива в хранилище: {0} / {1} ед.</FuelStorage>
+	<TotalFuelStorage>Топлива в сети: {0} ед.</TotalFuelStorage>
+	<OilStorage>Запас нефти: {0} / {1} ед.</OilStorage>
+	<OilWellCapacity>Скорость добычи: {0} ед./день</OilWellCapacity>
+	<TotalOilStorage>Запас нефти в сети: {0} ед. ({1})</TotalOilStorage>
+	<PipedOilPumpCapacity>Скорость заполнения: {0} ед./день</PipedOilPumpCapacity>
+	<FuelPowerplantUsage>Потребление топлива: {0} ед./день</FuelPowerplantUsage>
+</LanguageData>

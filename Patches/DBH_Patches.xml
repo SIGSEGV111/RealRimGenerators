@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Optional Dubs Bad Hygiene support: make Electric Pumps require Alternators and Motors. -->
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ResearchProjectDef[defName = "ElectricPumps"]</xpath>
+		<match Class="PatchOperationSequence">
+			<success>Always</success>
+			<operations>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ResearchProjectDef[defName = "ElectricPumps"]/prerequisites[not(li = "RR_Alternators")]</xpath>
+					<match Class="PatchOperationAdd">
+						<xpath>/Defs/ResearchProjectDef[defName = "ElectricPumps"]/prerequisites</xpath>
+						<value>
+							<li>RR_Alternators</li>
+						</value>
+					</match>
+				</li>
+				<li Class="PatchOperationConditional">
+					<xpath>/Defs/ResearchProjectDef[defName = "ElectricPumps" and not(prerequisites)]</xpath>
+					<match Class="PatchOperationAdd">
+						<xpath>/Defs/ResearchProjectDef[defName = "ElectricPumps"]</xpath>
+						<value>
+							<prerequisites>
+								<li>RR_Alternators</li>
+							</prerequisites>
+						</value>
+					</match>
+				</li>
+			</operations>
+		</match>
+	</Operation>
+
+	<!-- Optional Dubs Bad Hygiene support: add a ten-times fecal-sludge chemfuel batch. -->
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/RecipeDef[defName = "Make_ChemfuelFromFecalSludge"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs</xpath>
+			<value>
+				<RecipeDef>
+					<defName>RR_MakeChemfuelFromFecalSludgeBulk</defName>
+					<label>make chemfuel from fecal sludge x10</label>
+					<description>Process ten times the normal amount of fecal sludge into chemfuel in one batch. Most of the work time represents the chemical reaction inside the refinery vessel; loading more material into the machine does not make that reaction take longer.</description>
+					<jobString>Refining bulk chemfuel from fecal sludge.</jobString>
+					<effectWorking>Cremate</effectWorking>
+					<soundWorking>Recipe_Cremate</soundWorking>
+					<workAmount>3000</workAmount>
+					<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+					<ingredients>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>FecalSludge</li>
+								</thingDefs>
+							</filter>
+							<count>750</count>
+						</li>
+					</ingredients>
+					<fixedIngredientFilter>
+						<thingDefs>
+							<li>FecalSludge</li>
+						</thingDefs>
+					</fixedIngredientFilter>
+					<products>
+						<Chemfuel>350</Chemfuel>
+					</products>
+					<recipeUsers>
+						<li>BiofuelRefinery</li>
+					</recipeUsers>
+				</RecipeDef>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>

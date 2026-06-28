@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<LanguageData>
+	<FuelStorage>Zásoba paliva: {0} / {1} jednotek</FuelStorage>
+	<TotalFuelStorage>Připojená zásoba paliva: {0} jednotek</TotalFuelStorage>
+	<OilStorage>Zásoba ropy: {0} / {1} jednotek</OilStorage>
+	<OilWellCapacity>Kapacita vrtu: {0} jednotek/den</OilWellCapacity>
+	<TotalOilStorage>Připojená zásoba ropy: {0} jednotek ({1})</TotalOilStorage>
+	<PipedOilPumpCapacity>Dostupná ropa: {0} jednotek/den</PipedOilPumpCapacity>
+	<FuelPowerplantUsage>Využití paliva: {0} jednotek/den</FuelPowerplantUsage>
+</LanguageData>

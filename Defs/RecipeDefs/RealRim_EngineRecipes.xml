@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Defs>
+	<RecipeDef>
+		<defName>RR_MakeEngineSteam_MachiningTable</defName>
+		<label>make steam engine</label>
+		<description>Assemble a steam engine from heavy castings, steel, and chemfuel.</description>
+		<jobString>Making a steam engine.</jobString>
+		<workAmount>700</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workSkill>Crafting</workSkill>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Steel</li></thingDefs></filter>
+				<count>20</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<products><EngineSteam>1</EngineSteam></products>
+		<recipeUsers><li>VVE_GarageBench</li></recipeUsers>
+		<skillRequirements><Crafting>4</Crafting></skillRequirements>
+		<fixedIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+		<defaultIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>Steel</li><li>Chemfuel</li></thingDefs></defaultIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>RR_MakeEngineLight_MachiningTable</defName>
+		<label>make light engine</label>
+		<description>Assemble a light engine from heavy castings, components, steel, and chemfuel.</description>
+		<jobString>Making a light engine.</jobString>
+		<workAmount>1200</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workSkill>Crafting</workSkill>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+				<count>2</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Steel</li></thingDefs></filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+				<count>10</count>
+			</li>
+		</ingredients>
+		<products><EngineLight>1</EngineLight></products>
+		<recipeUsers><li>VVE_GarageBench</li></recipeUsers>
+		<skillRequirements><Crafting>5</Crafting></skillRequirements>
+		<fixedIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+		<defaultIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></defaultIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>RR_MakeEngineMedium_MachiningTable</defName>
+		<label>make medium engine</label>
+		<description>Assemble a medium 120 hp / 90 kW piston engine from heavy castings, components, steel, and chemfuel.</description>
+		<jobString>Making a medium engine.</jobString>
+		<workAmount>3600</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workSkill>Crafting</workSkill>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li>
+				<filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter>
+				<count>4</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter>
+				<count>6</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Steel</li></thingDefs></filter>
+				<count>120</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+				<count>20</count>
+			</li>
+		</ingredients>
+		<products><EngineMedium>1</EngineMedium></products>
+		<recipeUsers><li>VVE_GarageBench</li></recipeUsers>
+		<skillRequirements><Crafting>8</Crafting></skillRequirements>
+		<fixedIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+		<defaultIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></defaultIngredientFilter>
+	</RecipeDef>
+
+	<RecipeDef>
+		<defName>RR_MakeEngineHeavy_MachiningTable</defName>
+		<label>make heavy engine</label>
+		<description>Assemble a heavy 300 hp / 224 kW piston engine from heavy castings, components, steel, and chemfuel.</description>
+		<jobString>Making a heavy engine.</jobString>
+		<workAmount>7000</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workSkill>Crafting</workSkill>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<ingredients>
+			<li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>10</count></li><li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>12</count></li><li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>220</count></li><li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>45</count></li></ingredients>
+		<products><EngineHeavy>1</EngineHeavy></products>
+		<recipeUsers><li>VVE_GarageBench</li></recipeUsers>
+		<skillRequirements><Crafting>7</Crafting></skillRequirements>
+		<fixedIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter>
+		<defaultIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></defaultIngredientFilter>
+	</RecipeDef>
+</Defs>

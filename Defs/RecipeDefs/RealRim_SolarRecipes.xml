@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+	<RecipeDef>
+		<defName>RR_MakeSemiconductorPane</defName>
+		<label>make semiconductor pane</label>
+		<description>Manufacture a basic semiconductor pane for photovoltaic and other simple electrical applications.</description>
+		<jobString>Making a semiconductor pane.</jobString>
+		<workAmount>300</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workSkill>Crafting</workSkill>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<researchPrerequisite>AdvancedFabrication</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter><thingDefs><li>Steel</li></thingDefs></filter>
+				<count>5</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>GlassPane</li></thingDefs></filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Silver</li></thingDefs></filter>
+				<count>1</count>
+			</li>
+			<li>
+				<filter><thingDefs><li>Chemfuel</li></thingDefs></filter>
+				<count>5</count>
+			</li>
+		</ingredients>
+		<products>
+			<RR_SemiconductorPane>1</RR_SemiconductorPane>
+		</products>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>GlassPane</li>
+				<li>Silver</li>
+				<li>Chemfuel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<defaultIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>GlassPane</li>
+				<li>Silver</li>
+				<li>Chemfuel</li>
+			</thingDefs>
+		</defaultIngredientFilter>
+	</RecipeDef>
+</Defs>

@@ -1,0 +1,375 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+
+	
+	
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "VVE_CarAlternator"]/costList/Silver</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "VVE_CarAlternator"]/costList/Silver</xpath>
+			<value>
+				<Silver>1</Silver>
+			</value>
+		</match>
+	</Operation>
+
+	
+	
+	
+	
+	
+	
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineSteam"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineSteam"]/description</xpath>
+			<value>
+				<description>A single-cylinder external-combustion engine that uses pressurized steam rather than its own internal burner. Rated at roughly 8 hp / 6 kW. Best suited to stationary generator duty where heat is already available, such as geothermal vent plants or wood-fired generator sets.</description>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineSteam"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineSteam"]/costList</xpath>
+			<value>
+				<costList>
+					<ComponentHeavyCasting>2</ComponentHeavyCasting>
+					<Steel>20</Steel>
+					<Chemfuel>5</Chemfuel>
+				</costList>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineSteam"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineSteam"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>700</WorkToMake>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineLight"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineLight"]/description</xpath>
+			<value>
+				<description>A two-cylinder chemfuel piston engine for compact vehicles and light generator duty. Rated at roughly 22 hp / 16 kW. Internal combustion turns chemfuel into simple, reliable shaft power for chargers, pumps, and light drivetrains.</description>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineLight"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineLight"]/costList</xpath>
+			<value>
+				<costList>
+					<ComponentHeavyCasting>1</ComponentHeavyCasting>
+					<ComponentIndustrial>2</ComponentIndustrial>
+					<Steel>50</Steel>
+					<Chemfuel>10</Chemfuel>
+				</costList>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineLight"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineLight"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>1200</WorkToMake>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineMedium"]/label</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineMedium"]/label</xpath>
+			<value>
+				<label>medium engine</label>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineMedium"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineMedium"]/description</xpath>
+			<value>
+				<description>A medium chemfuel piston engine in the class of a modern road vehicle engine. Rated at roughly 120 hp / 90 kW. Suitable for utility vehicles, pickups, and medium generator sets where compact packaging matters more than absolute torque.</description>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineMedium"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineMedium"]/costList</xpath>
+			<value>
+				<costList>
+					<ComponentHeavyCasting>4</ComponentHeavyCasting>
+					<ComponentIndustrial>6</ComponentIndustrial>
+					<Steel>120</Steel>
+					<Chemfuel>20</Chemfuel>
+				</costList>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineMedium"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineMedium"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>3600</WorkToMake>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineHeavy"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineHeavy"]/description</xpath>
+			<value>
+				<description>A heavy chemfuel piston engine comparable to a modern truck or bus powerplant. Rated at roughly 300 hp / 224 kW. Built for sustained torque, long service life, and stationary or transport applications where weight matters less than reliable output.</description>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineHeavy"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineHeavy"]/costList</xpath>
+			<value>
+				<costList><ComponentHeavyCasting>10</ComponentHeavyCasting><ComponentIndustrial>12</ComponentIndustrial><Steel>220</Steel><Chemfuel>45</Chemfuel></costList></value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineHeavy"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineHeavy"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>7000</WorkToMake>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineTurbine"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineTurbine"]/description</xpath>
+			<value>
+				<description>A compact gas-turbine engine that delivers shaft power through a reduction gearbox. Rated at roughly 1000 hp / 750 kW. Best suited to very high-power ground vehicles such as tanks or turbine locomotives where power density matters more than fuel economy.</description>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineTurbine"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineTurbine"]/costList</xpath>
+			<value>
+				<costList>
+					<ComponentHeavyCasting>12</ComponentHeavyCasting>
+					<ComponentIndustrial>16</ComponentIndustrial>
+					<Steel>260</Steel>
+					<Chemfuel>50</Chemfuel>
+				</costList>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineTurbine"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineTurbine"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>9000</WorkToMake>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineJet"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineJet"]/description</xpath>
+			<value>
+				<description>A pure jet engine intended for aircraft propulsion rather than direct shaft drive. Rated at roughly 20 kN of dry thrust. It is optimized for high-speed flight and is a poor fit for ordinary generator or ground vehicle duty.</description>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineJet"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineJet"]/costList</xpath>
+			<value>
+				<costList>
+					<ComponentHeavyCasting>14</ComponentHeavyCasting>
+					<ComponentIndustrial>18</ComponentIndustrial>
+					<Steel>300</Steel>
+					<Chemfuel>60</Chemfuel>
+				</costList>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "EngineJet"]/statBases/WorkToMake</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "EngineJet"]/statBases/WorkToMake</xpath>
+			<value>
+				<WorkToMake>11000</WorkToMake>
+			</value>
+		</match>
+	</Operation>
+
+	
+	
+	
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Steam"]/workAmount</xpath>
+		<value><workAmount>490</workAmount></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Steam"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>2</count></li>
+				<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>20</count></li>
+				<li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>5</count></li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Steam"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs><li>ComponentHeavyCasting</li><li>Steel</li><li>Chemfuel</li></thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Light"]/workAmount</xpath>
+		<value><workAmount>840</workAmount></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Light"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>1</count></li>
+				<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>2</count></li>
+				<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>50</count></li>
+				<li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>10</count></li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Light"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Medium"]/workAmount</xpath>
+		<value><workAmount>2520</workAmount></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Medium"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>4</count></li>
+				<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>6</count></li>
+				<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>120</count></li>
+				<li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>20</count></li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Medium"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Heavy"]/workAmount</xpath>
+		<value><workAmount>4900</workAmount></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Heavy"]/ingredients</xpath>
+		<value>
+			<ingredients><li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>10</count></li><li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>12</count></li><li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>220</count></li><li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>45</count></li></ingredients></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Heavy"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter><thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs></fixedIngredientFilter></value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Turbine"]/workAmount</xpath>
+		<value><workAmount>9000</workAmount></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Turbine"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>12</count></li>
+				<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>16</count></li>
+				<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>260</count></li>
+				<li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>50</count></li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_Turbine"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_TurboJet"]/workAmount</xpath>
+		<value><workAmount>11000</workAmount></value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_TurboJet"]/ingredients</xpath>
+		<value>
+			<ingredients>
+				<li><filter><thingDefs><li>ComponentHeavyCasting</li></thingDefs></filter><count>14</count></li>
+				<li><filter><thingDefs><li>ComponentIndustrial</li></thingDefs></filter><count>18</count></li>
+				<li><filter><thingDefs><li>Steel</li></thingDefs></filter><count>300</count></li>
+				<li><filter><thingDefs><li>Chemfuel</li></thingDefs></filter><count>60</count></li>
+			</ingredients>
+		</value>
+	</Operation>
+	<Operation Class="PatchOperationReplace">
+		<xpath>/Defs/RecipeDef[defName = "Make_EngineAssemble_TurboJet"]/fixedIngredientFilter</xpath>
+		<value>
+			<fixedIngredientFilter>
+				<thingDefs><li>ComponentHeavyCasting</li><li>ComponentIndustrial</li><li>Steel</li><li>Chemfuel</li></thingDefs>
+			</fixedIngredientFilter>
+		</value>
+	</Operation>
+
+</Patch>

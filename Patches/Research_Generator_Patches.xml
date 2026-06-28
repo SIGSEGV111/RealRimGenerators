@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+
+	<!-- Add Generators as a prerequisite for geothermal power and cut geothermal research cost to one quarter. -->
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ResearchProjectDef[defName = "GeothermalPower"]/prerequisites[not(li = "RR_Generators") and li = "Electricity"]</xpath>
+		<match Class="PatchOperationAdd">
+			<xpath>/Defs/ResearchProjectDef[defName = "GeothermalPower"]/prerequisites</xpath>
+			<value>
+				<li>RR_Generators</li>
+			</value>
+		</match>
+	</Operation>
+
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ResearchProjectDef[defName = "GeothermalPower"]/baseCost</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ResearchProjectDef[defName = "GeothermalPower"]/baseCost</xpath>
+			<value>
+				<baseCost>800</baseCost>
+			</value>
+		</match>
+	</Operation>
+
+</Patch>
