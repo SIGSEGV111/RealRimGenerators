@@ -4,6 +4,13 @@ The canonical mod version is stored in `VERSION`. Every update increments the
 patch component and is accompanied by a Git patch against the immediately
 preceding version.
 
+## 1.0.11 - 2026-07-02
+
+- Added a ten-pane semiconductor batch recipe at the fabrication bench.
+- The batch consumes ten times the single-pane ingredients, produces ten panes, and uses nine times the work.
+- Extended Glass+Lights and Open The Windows compatibility to the new batch recipe.
+- Corrected the README's documented Silver cost for the single-pane recipe to match the definition.
+
 ## 1.0.10 - 2026-07-02
 
 - Replaced all Rimefeller storage scanning and numeric-member mutation fallbacks with the verified public pipeline API.

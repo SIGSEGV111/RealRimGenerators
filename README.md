@@ -94,8 +94,18 @@ Real photovoltaic systems rely on semiconductor materials, most commonly high-pu
 - Ingredients:
   - `5x Steel`
   - `1x GlassPane` or `1x Glass`
-  - `5x Silver`
+  - `1x Silver`
   - `5x Chemfuel`
+
+### Semiconductor panes x10
+- Produces: `10x RR_SemiconductorPane`
+- Crafted at: `TableFabrication`
+- Work: `2700` (nine times the single-pane recipe)
+- Ingredients:
+  - `50x Steel`
+  - `10x GlassPane` or `10x Glass`
+  - `10x Silver`
+  - `50x Chemfuel`
 
 ### Solar Generator
 - Keeps the same build work
@@ -199,7 +209,7 @@ These changes only apply when **Dubs Rimefeller** is active.
 - Generator recipes and values are documented here exactly as they are currently patched by the mod.
 
 
-The semiconductor pane recipe accepts either Dubs Skylights glass panes or Glass+Lights glass when both definitions exist. If Open The Windows removes GlassPane, the recipe automatically uses Glass only. The recipe compatibility operations are independent from optional building-cost patches.
+Both semiconductor pane recipes accept either Dubs Skylights glass panes or Glass+Lights glass when both definitions exist. If Open The Windows removes GlassPane, the recipe automatically uses Glass only. The recipe compatibility operations are independent from optional building-cost patches.
 
 ---
 

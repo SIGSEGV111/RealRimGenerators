@@ -73,4 +73,77 @@
 			</thingDefs>
 		</defaultIngredientFilter>
 	</RecipeDef>
+	<RecipeDef>
+		<defName>RR_MakeSemiconductorPanesBulk</defName>
+		<label>make semiconductor panes x10</label>
+		<description>Manufacture ten basic semiconductor panes in one production batch for photovoltaic and other simple electrical applications.</description>
+		<jobString>Making semiconductor panes.</jobString>
+		<workAmount>2700</workAmount>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
+		<effectWorking>Cook</effectWorking>
+		<soundWorking>Recipe_Machining</soundWorking>
+		<workSkill>Crafting</workSkill>
+		<allowMixingIngredients>true</allowMixingIngredients>
+		<unfinishedThingDef>UnfinishedComponent</unfinishedThingDef>
+		<researchPrerequisite>AdvancedFabrication</researchPrerequisite>
+		<ingredients>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Steel</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>GlassPane</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Silver</li>
+					</thingDefs>
+				</filter>
+				<count>10</count>
+			</li>
+			<li>
+				<filter>
+					<thingDefs>
+						<li>Chemfuel</li>
+					</thingDefs>
+				</filter>
+				<count>50</count>
+			</li>
+		</ingredients>
+		<products>
+			<RR_SemiconductorPane>10</RR_SemiconductorPane>
+		</products>
+		<recipeUsers>
+			<li>FabricationBench</li>
+		</recipeUsers>
+		<skillRequirements>
+			<Crafting>6</Crafting>
+		</skillRequirements>
+		<fixedIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>GlassPane</li>
+				<li>Silver</li>
+				<li>Chemfuel</li>
+			</thingDefs>
+		</fixedIngredientFilter>
+		<defaultIngredientFilter>
+			<thingDefs>
+				<li>Steel</li>
+				<li>GlassPane</li>
+				<li>Silver</li>
+				<li>Chemfuel</li>
+			</thingDefs>
+		</defaultIngredientFilter>
+	</RecipeDef>
 </Defs>

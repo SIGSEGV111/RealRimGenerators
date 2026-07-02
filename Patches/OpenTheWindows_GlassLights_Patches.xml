@@ -157,4 +157,155 @@
 			</nomatch>
 		</match>
 	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName = "GlassPane"]</xpath>
+			<match Class="PatchOperationReplace">
+				<xpath>/Defs/RecipeDef[defName = "RR_MakeSemiconductorPanesBulk"]/ingredients</xpath>
+				<value>
+					<ingredients>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Steel</li>
+								</thingDefs>
+							</filter>
+							<count>50</count>
+						</li>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>GlassPane</li>
+									<li>Glass</li>
+								</thingDefs>
+							</filter>
+							<count>10</count>
+						</li>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Silver</li>
+								</thingDefs>
+							</filter>
+							<count>10</count>
+						</li>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Chemfuel</li>
+								</thingDefs>
+							</filter>
+							<count>50</count>
+						</li>
+					</ingredients>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationReplace">
+				<xpath>/Defs/RecipeDef[defName = "RR_MakeSemiconductorPanesBulk"]/ingredients</xpath>
+				<value>
+					<ingredients>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Steel</li>
+								</thingDefs>
+							</filter>
+							<count>50</count>
+						</li>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Glass</li>
+								</thingDefs>
+							</filter>
+							<count>10</count>
+						</li>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Silver</li>
+								</thingDefs>
+							</filter>
+							<count>10</count>
+						</li>
+						<li>
+							<filter>
+								<thingDefs>
+									<li>Chemfuel</li>
+								</thingDefs>
+							</filter>
+							<count>50</count>
+						</li>
+					</ingredients>
+				</value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName = "GlassPane"]</xpath>
+			<match Class="PatchOperationReplace">
+				<xpath>/Defs/RecipeDef[defName = "RR_MakeSemiconductorPanesBulk"]/fixedIngredientFilter</xpath>
+				<value>
+					<fixedIngredientFilter>
+						<thingDefs>
+							<li>Steel</li>
+							<li>GlassPane</li>
+							<li>Glass</li>
+							<li>Silver</li>
+							<li>Chemfuel</li>
+						</thingDefs>
+					</fixedIngredientFilter>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationReplace">
+				<xpath>/Defs/RecipeDef[defName = "RR_MakeSemiconductorPanesBulk"]/fixedIngredientFilter</xpath>
+				<value>
+					<fixedIngredientFilter>
+						<thingDefs>
+							<li>Steel</li>
+							<li>Glass</li>
+							<li>Silver</li>
+							<li>Chemfuel</li>
+						</thingDefs>
+					</fixedIngredientFilter>
+				</value>
+			</nomatch>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName = "GlassPane"]</xpath>
+			<match Class="PatchOperationReplace">
+				<xpath>/Defs/RecipeDef[defName = "RR_MakeSemiconductorPanesBulk"]/defaultIngredientFilter</xpath>
+				<value>
+					<defaultIngredientFilter>
+						<thingDefs>
+							<li>Steel</li>
+							<li>GlassPane</li>
+							<li>Glass</li>
+							<li>Silver</li>
+							<li>Chemfuel</li>
+						</thingDefs>
+					</defaultIngredientFilter>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationReplace">
+				<xpath>/Defs/RecipeDef[defName = "RR_MakeSemiconductorPanesBulk"]/defaultIngredientFilter</xpath>
+				<value>
+					<defaultIngredientFilter>
+						<thingDefs>
+							<li>Steel</li>
+							<li>Glass</li>
+							<li>Silver</li>
+							<li>Chemfuel</li>
+						</thingDefs>
+					</defaultIngredientFilter>
+				</value>
+			</nomatch>
+		</match>
+	</Operation>
 </Patch>
