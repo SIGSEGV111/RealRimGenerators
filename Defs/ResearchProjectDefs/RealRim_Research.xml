@@ -1,6 +1,5 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Defs>
-
 	<ResearchProjectDef>
 		<defName>RR_Alternators</defName>
 		<label>alternators and motors</label>
@@ -12,9 +11,7 @@
 		</prerequisites>
 		<researchViewX>6.20</researchViewX>
 		<researchViewY>1.10</researchViewY>
-		</ResearchProjectDef>
-
-
+	</ResearchProjectDef>
 	<ResearchProjectDef>
 		<defName>RR_Generators</defName>
 		<label>generators</label>
@@ -28,5 +25,16 @@
 		<researchViewX>7.20</researchViewX>
 		<researchViewY>2.10</researchViewY>
 	</ResearchProjectDef>
-
+	<ResearchProjectDef>
+		<defName>RR_InfiniteChemreactor</defName>
+		<label>industrial chemfuel synthesis</label>
+		<description>Develop a high-temperature catalytic synthesis process that converts renewable electricity into liquid chemfuel while recovering useful process heat.</description>
+		<baseCost>3000</baseCost>
+		<techLevel>Industrial</techLevel>
+		<prerequisites>
+			<li>BiofuelRefining</li>
+		</prerequisites>
+		<researchViewX>8.20</researchViewX>
+		<researchViewY>1.10</researchViewY>
+	</ResearchProjectDef>
 </Defs>

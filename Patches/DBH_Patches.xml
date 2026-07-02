@@ -1,8 +1,6 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Patch>
-
 	<!-- Optional Dubs Bad Hygiene support: make Electric Pumps require Alternators and Motors. -->
-
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ResearchProjectDef[defName = "ElectricPumps"]</xpath>
 		<match Class="PatchOperationSequence">
@@ -31,9 +29,7 @@
 			</operations>
 		</match>
 	</Operation>
-
 	<!-- Optional Dubs Bad Hygiene support: add a ten-times fecal-sludge chemfuel batch. -->
-
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/RecipeDef[defName = "Make_ChemfuelFromFecalSludge"]</xpath>
 		<match Class="PatchOperationAdd">
@@ -73,5 +69,4 @@
 			</value>
 		</match>
 	</Operation>
-
 </Patch>

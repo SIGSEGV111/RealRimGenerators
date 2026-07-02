@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Patch>
-
 	<!-- Wood-fired generator: stationary steam set with two-day wood bunker. -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/costList</xpath>
@@ -13,40 +12,48 @@
 			</costList>
 		</value>
 	</Operation>
-
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
-			<value><basePowerConsumption>-2000</basePowerConsumption></value>
+			<value>
+				<basePowerConsumption>-2000</basePowerConsumption>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/comps/li[fuelCapacity]/fuelCapacity</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/comps/li[fuelCapacity]/fuelCapacity</xpath>
-			<value><fuelCapacity>450</fuelCapacity></value>
+			<value>
+				<fuelCapacity>450</fuelCapacity>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/comps/li[fuelConsumptionRate]/fuelConsumptionRate</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/comps/li[fuelConsumptionRate]/fuelConsumptionRate</xpath>
-			<value><fuelConsumptionRate>225</fuelConsumptionRate></value>
+			<value>
+				<fuelConsumptionRate>225</fuelConsumptionRate>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
-			<value><PowerPlantMaxPowerOuput>2000</PowerPlantMaxPowerOuput></value>
+			<value>
+				<PowerPlantMaxPowerOuput>2000</PowerPlantMaxPowerOuput>
+			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>/Defs/ThingDef[defName = "WoodFiredGenerator"]/statBases</xpath>
-			<value><PowerPlantMaxPowerOuput>2000</PowerPlantMaxPowerOuput></value>
+			<value>
+				<PowerPlantMaxPowerOuput>2000</PowerPlantMaxPowerOuput>
+			</value>
 		</nomatch>
 	</Operation>
-
 	<!-- Vanilla chemfuel generator: 1x light engine, 1x alternator, realistic electrical output and fuel burn. -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/costList</xpath>
@@ -64,35 +71,44 @@
 		<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
-			<value><basePowerConsumption>-14500</basePowerConsumption></value>
+			<value>
+				<basePowerConsumption>-14500</basePowerConsumption>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/comps/li[fuelCapacity]/fuelCapacity</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/comps/li[fuelCapacity]/fuelCapacity</xpath>
-			<value><fuelCapacity>200</fuelCapacity></value>
+			<value>
+				<fuelCapacity>200</fuelCapacity>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/comps/li[fuelConsumptionRate]/fuelConsumptionRate</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/comps/li[fuelConsumptionRate]/fuelConsumptionRate</xpath>
-			<value><fuelConsumptionRate>2150</fuelConsumptionRate></value>
+			<value>
+				<fuelConsumptionRate>2150</fuelConsumptionRate>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
-			<value><PowerPlantMaxPowerOuput>14500</PowerPlantMaxPowerOuput></value>
+			<value>
+				<PowerPlantMaxPowerOuput>14500</PowerPlantMaxPowerOuput>
+			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>/Defs/ThingDef[defName = "ChemfuelPoweredGenerator"]/statBases</xpath>
-			<value><PowerPlantMaxPowerOuput>14500</PowerPlantMaxPowerOuput></value>
+			<value>
+				<PowerPlantMaxPowerOuput>14500</PowerPlantMaxPowerOuput>
+			</value>
 		</nomatch>
 	</Operation>
-
 	<!-- Geothermal: steam prime mover plus alternator, heavy heat-exchanger/piping steel cost. -->
 	<Operation Class="PatchOperationReplace">
 		<xpath>/Defs/ThingDef[defName = "GeothermalGenerator"]/costList</xpath>
@@ -109,19 +125,24 @@
 		<xpath>/Defs/ThingDef[defName = "GeothermalGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "GeothermalGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
-			<value><basePowerConsumption>-5000</basePowerConsumption></value>
+			<value>
+				<basePowerConsumption>-5000</basePowerConsumption>
+			</value>
 		</match>
 	</Operation>
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "GeothermalGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
 		<match Class="PatchOperationReplace">
 			<xpath>/Defs/ThingDef[defName = "GeothermalGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
-			<value><PowerPlantMaxPowerOuput>5000</PowerPlantMaxPowerOuput></value>
+			<value>
+				<PowerPlantMaxPowerOuput>5000</PowerPlantMaxPowerOuput>
+			</value>
 		</match>
 		<nomatch Class="PatchOperationAdd">
 			<xpath>/Defs/ThingDef[defName = "GeothermalGenerator"]/statBases</xpath>
-			<value><PowerPlantMaxPowerOuput>5000</PowerPlantMaxPowerOuput></value>
+			<value>
+				<PowerPlantMaxPowerOuput>5000</PowerPlantMaxPowerOuput>
+			</value>
 		</nomatch>
 	</Operation>
-
 </Patch>

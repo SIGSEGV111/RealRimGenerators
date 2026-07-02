@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
 	<FuelStorage>Almacenamiento de combustible: {0} / {1} unidades</FuelStorage>
 	<TotalFuelStorage>Almacenamiento de combustible por tuberías: {0} unidades</TotalFuelStorage>

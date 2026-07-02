@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
 	<FuelStorage>燃料储量：{0}/{1}单位</FuelStorage>
 	<TotalFuelStorage>管道系统燃料储量：{0}单位</TotalFuelStorage>

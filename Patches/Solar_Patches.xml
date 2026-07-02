@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Patch>
-
 	<!-- Vanilla solar generator: use Glass when Open The Windows + Glass+Lights are present, otherwise GlassPane. -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
@@ -27,7 +26,6 @@
 			</value>
 		</nomatch>
 	</Operation>
-
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/comps/li[basePowerConsumption]/basePowerConsumption</xpath>
 		<match Class="PatchOperationReplace">
@@ -37,7 +35,6 @@
 			</value>
 		</match>
 	</Operation>
-
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "SolarGenerator"]/statBases/PowerPlantMaxPowerOuput</xpath>
 		<match Class="PatchOperationReplace">
@@ -53,7 +50,6 @@
 			</value>
 		</nomatch>
 	</Operation>
-
 	<!-- Expanded Roofing / scalable solar roofing: match glass type to active glass mod. -->
 	<Operation Class="PatchOperationConditional">
 		<xpath>/Defs/ThingDef[defName = "Glass"]</xpath>
@@ -78,5 +74,4 @@
 			</value>
 		</nomatch>
 	</Operation>
-
 </Patch>

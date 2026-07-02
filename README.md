@@ -19,6 +19,7 @@ The goal is to make colony power generation feel industrial instead of abstract:
 ### Optional compatibility
 - Dubs Rimefeller
 - Dubs Bad Hygiene
+- [RealRim] Water & Pumps
 
 ### Recommended load order
 - Engine Industries
@@ -40,7 +41,7 @@ The goal is to make colony power generation feel industrial instead of abstract:
 - `EngineSteam`: about `8 hp / 6 kW`, for stationary external-combustion duty.
 - `EngineLight`: about `22 hp / 16 kW`, for compact vehicles and light generator sets.
 - `EngineMedium`: about `120 hp / 90 kW`, comparable to a modern road-vehicle engine.
-- `EngineHeavy`: about `240 hp / 180 kW`, comparable to a truck or bus engine.
+- `EngineHeavy`: about `300 hp / 224 kW`, comparable to a truck or bus engine.
 - `EngineTurbine`: about `1000 hp / 750 kW`, for tanks, turbine locomotives, and other high-power ground vehicles.
 - `EngineJet`: about `20 kN` dry thrust, for aircraft rather than shaft-drive generator duty.
 
@@ -51,29 +52,21 @@ Medium, heavy, turbine, and jet engines also receive scaled costs and updated de
 ## Vanilla power generation
 
 ### Wood-Fired Generator
-- Removes `ComponentIndustrial` from the build cost.
-- Adds `1x EngineSteam`.
-- Adds `1x VVE_CarAlternator`.
-- Keeps power output at `2500 W`.
-- Sets fuel capacity to `188` wood.
-- Sets fuel consumption to `188` wood per day.
+- Build cost: `50x Steel`, `1x ComponentIndustrial`, `1x EngineSteam`, `1x VVE_CarAlternator`.
+- Power output: `2,000 W`.
+- Fuel capacity: `450` wood.
+- Fuel consumption: `225` wood per day.
 
 ### Chemfuel Powered Generator
-- Removes `ComponentIndustrial` from the build cost.
-- Adds `1x EngineLight`.
-- Adds `1x VVE_CarAlternator`.
-- Raises power output to `15,000 W` to match a light-engine generator set.
-- Increases fuel capacity to `200` chemfuel.
-- Increases fuel consumption to `200` chemfuel per day.
+- Build cost: `20x Steel`, `1x ComponentIndustrial`, `10x Chemfuel`, `1x EngineLight`, `1x VVE_CarAlternator`.
+- Power output: `14,500 W`.
+- Fuel capacity: `200` chemfuel.
+- Fuel consumption: `2,150` chemfuel per day.
 
 ### Geothermal Generator
-- Geothermal power research now also requires the new `generators` project.
-- Geothermal power research cost is reduced to `800`.
-- Removes `ComponentIndustrial` from the build cost.
-- Adds `400x Steel`.
-- Adds `1x EngineSteam`.
-- Adds `2x VVE_CarAlternator`.
-- Keeps power output at `5,000 W`.
+- Geothermal power research also requires the new `generators` project and costs `800` research.
+- Build cost: `600x Steel`, `1x ComponentIndustrial`, `1x EngineSteam`, `1x VVE_CarAlternator`.
+- Power output: `5,000 W`.
 
 ### New research: Generators
 - Cost: `2000`
@@ -137,18 +130,14 @@ This changes the trade value basis of chemfuel without changing the base item we
 These changes only apply when **Dubs Rimefeller** is active.
 
 ### FuelPowerplant
-- Removes `ComponentIndustrial` from the build cost.
-- Adds `1x EngineMedium`.
-- Adds `1x VVE_CarAlternator`.
-- Raises power output to `80,000 W`, matching a medium-engine generator set.
-- Increases fuel rate to `1600`.
+- Build cost: `50x Steel`, `1x ComponentIndustrial`, `10x Chemfuel`, `1x EngineMedium`, `2x VVE_CarAlternator`.
+- Power output: `82,000 W`.
+- Fuel rate: `10,800`.
 
 ### LargeFuelPowerplant
-- Removes `ComponentIndustrial` from the build cost.
-- Adds `3x EngineHeavy`.
-- Adds `3x VVE_CarAlternator`.
-- Raises power output to `480,000 W`, matching a three-heavy-engine generator set.
-- Increases fuel rate to `6666`.
+- Build cost: `400x Steel`, `2x ComponentIndustrial`, `50x Chemfuel`, `2x EngineHeavy`, `8x VVE_CarAlternator`.
+- Power output: `400,000 W`.
+- Fuel rate: `45,000`.
 
 ### CrudeCracker
 - Increases production to `5` per second.
@@ -205,8 +194,8 @@ These changes only apply when **Dubs Rimefeller** is active.
 
 ## Notes
 
-- The mod uses XML patches plus keyed language overrides.
-- Rimefeller support is soft-compatible. Nothing fails if Rimefeller is not installed.
+- The mod uses XML patches, keyed language overrides, and a small compiled component for the Infinite chemreactor.
+- Rimefeller support is soft-compatible. When it is installed, the integration uses only the verified public `CompPipe.pipeNet`, `PipelineNet.AnyFuelStorage`, and `PipelineNet.PushFuel(float)` API. Missing or changed API members produce a red error and disable the integration; no guessed fallback is attempted.
 - Generator recipes and values are documented here exactly as they are currently patched by the mod.
 
 
@@ -230,3 +219,137 @@ The semiconductor pane recipe accepts either Dubs Skylights glass panes or Glass
 - Produces `350x Chemfuel`.
 - Keeps Dubs Bad Hygiene's `3000` work amount.
 - Uses the same chemical-reaction explanation as the organic bulk recipe.
+
+---
+
+## Vanilla Vehicles Expanded fuel realism
+
+### Conversion and world-scale assumptions
+- One chemfuel unit is treated as `0.05 kg`.
+- Chemfuel is treated as a gasoline-like liquid with a density of `0.75 kg/L`, giving `15 chemfuel units per liter`.
+- RimWorld does not define a canonical physical length for a world tile. This patch uses `5 km per tile` as a gameplay calibration.
+- Ground and sea consumption is calibrated at the vehicle's base world speed on a path-cost multiplier of `1`. Vehicle Framework consumes caravan fuel per tick, so fast roads reduce and difficult terrain increases effective fuel used per kilometer.
+- Local-map `fuelConsumptionRate` values remain unchanged. The patch changes `fuelConsumptionWorldMultiplier` for caravan travel and the launcher multiplier for aircraft.
+- Vehicle Framework settings that were manually overridden by the player take precedence over XML defaults. Reset the affected vehicle in Vehicle Framework's mod settings if an old override remains active.
+
+### Tier 1 — approximately 1970-era efficiency
+
+| Vehicle | Target consumption | Tank | Chemfuel units | Nominal range |
+|---|---:|---:|---:|---:|
+| Bang Bus | 16 L/100 km | 70 L | 1,050 | 438 km |
+| Bunsen | 100 L/100 km | 450 L | 6,750 | 450 km |
+| Dinghy | 20 L/100 km | 50 L | 750 | 250 km |
+| Dirtbike | 6 L/100 km | 15 L | 225 | 250 km |
+| Frog | 300 L/100 km equivalent | 500 L | 7,500 | 167 km |
+| Highwayman | 75 L/100 km | 460 L | 6,900 | 613 km |
+| Mule | 28 L/100 km | 200 L | 3,000 | 714 km |
+| Prowler | 18 L/100 km | 90 L | 1,350 | 500 km |
+| Roadkill | 250 L/100 km | 1,400 L | 21,000 | 560 km |
+| Scytheman | 35 L/100 km | 200 L | 3,000 | 571 km |
+| Toad | 700 L/100 km equivalent | 1,500 L | 22,500 | 214 km |
+| Traveller | 14 L/100 km | 70 L | 1,050 | 500 km |
+
+### Tier 2 — approximately 2010-era efficiency
+
+| Vehicle | Target consumption | Tank | Chemfuel units | Nominal range |
+|---|---:|---:|---:|---:|
+| Bulldog | 250 L/100 km | 1,200 L | 18,000 | 480 km |
+| Charley | 4.5 L/100 km | 20 L | 300 | 444 km |
+| Mosquito | 200 L/100 km equivalent | 700 L | 10,500 | 350 km |
+| Roadrunner | 25 L/100 km | 150 L | 2,250 | 600 km |
+| Smuggler | 100 L/100 km equivalent | 2,000 L | 30,000 | 2,000 km |
+| Snatcher | 10 L/100 km | 80 L | 1,200 | 800 km |
+| Tango | 55 L/100 km | 400 L | 6,000 | 727 km |
+| Trawler | 80 L/100 km | 1,000 L | 15,000 | 1,250 km |
+| Wagon | 8 L/100 km | 70 L | 1,050 | 875 km |
+| Warbird | 400 L/100 km equivalent | 3,000 L | 45,000 | 750 km |
+| Wisent | 35 L/100 km | 300 L | 4,500 | 857 km |
+
+The Roadrunner's original `120`-unit tank is replaced with the requested `150 L` tank, which equals `2,250` chemfuel units at the conversion above. Other capacities are class-specific rather than applying the same volume to motorcycles, armored vehicles, boats, and aircraft.
+
+---
+
+## Infinite chemreactor
+
+The vanilla quest-only **Infinite chemreactor** is converted into a normal buildable production machine.
+
+### Construction and research
+- Build category: `Production`
+- Cost:
+  - `300x Steel`
+  - `50x Plasteel`
+  - `12x ComponentIndustrial`
+- Construction skill: `10`
+- New research: `industrial chemfuel synthesis`
+  - Cost: `3000`
+  - Tech level: `Industrial`
+  - Prerequisite: vanilla `BiofuelRefining` (Chemfuel refining)
+
+### Energy and production
+- Electrical demand while operating: `20,000 W`
+- Chemfuel production: `225 units/day`
+- Chemfuel mass basis: `0.05 kg` per unit
+- Chemical output: `11.25 kg/day`, approximately `15 L/day`
+- Assumed gasoline-like lower heating value: approximately `46 MJ/kg`
+- Effective electrical-to-chemical conversion efficiency: approximately `30%`
+- Direct room heat: `10 kW` (`50%` of electrical input)
+- Recoverable heating-network output: up to `4 kW` (`20%` of electrical input)
+- If the heating network cannot accept the full `4 kW`, the rejected portion is released into the room instead.
+
+### Operation and status
+- The building displays its current operating state, electrical demand, output rate, conversion efficiency, heat routing, output mode, and internal buffer in the inspect pane.
+- It shuts down instead of consuming power when switched off, broken down, unpowered, or unable to discharge its internal chemfuel buffer.
+- Without Dubs Rimefeller, it places chemfuel stacks in `25`-unit batches.
+
+### Optional integrations
+- **[RealRim] Water & Pumps:** adds a heating-network port. Up to `4 kW` of process heat is transferred to the connected heating network.
+- **Dubs Rimefeller:** adds a Rimefeller pipe component and sends production directly to connected chemfuel storage instead of creating item stacks.
+
+---
+
+## Building from source
+
+Requirements:
+
+- .NET SDK with support for SDK-style projects
+- Internet access for the initial NuGet restore, unless the packages are already cached
+
+Build from the mod root:
+
+```bash
+./build.sh
+```
+
+Build directly from `Source/`:
+
+```bash
+(
+	cd Source/
+	dotnet build -c Release
+)
+```
+
+Build through the solution:
+
+```bash
+dotnet build RealRim.Energy.sln -c Release
+```
+
+The compiled DLL and portable PDB are written directly to `Assemblies/`.
+`build.sh` removes stale build output first and verifies that `VERSION` matches
+`About/About.xml` before compiling.
+
+Create a release archive:
+
+```bash
+./package.sh
+```
+
+The default output is `../RealRimEnergyGenerators-<version>.tar.xz`.
+
+## Versioning and patches
+
+- `VERSION` is the canonical version used by the C# project and packaging script.
+- `About/About.xml` contains the same version for RimWorld and is checked by `build.sh`.
+- Every update increments the semantic-version patch component.
+- Every distributed update includes a Git patch against the immediately previous version.

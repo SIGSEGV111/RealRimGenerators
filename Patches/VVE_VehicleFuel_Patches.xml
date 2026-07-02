@@ -1,0 +1,589 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+	<!--
+		Vehicle fuel rebalance assumptions:
+		- One chemfuel unit has a mass of 0.05 kg.
+		- Chemfuel is treated as a gasoline-like liquid at 0.75 kg/L, therefore 15 units = 1 L.
+		- One world tile is calibrated as 5 km. RimWorld does not define a canonical physical tile length.
+		- Ground/sea multipliers target the listed L/100 km at each vehicle's base world speed on path cost 1.
+		- Vehicle Framework burns caravan fuel per tick, so roads improve and difficult terrain worsens effective L/100 km.
+		- Local-map fuelConsumptionRate values remain unchanged; only world-travel multipliers are adjusted.
+	-->
+	<!-- Ground and sea vehicles: fuel capacity plus caravan world-consumption multiplier -->
+	<!-- Bang Bus: 70 L tank (1050 units), 16 L/100 km, nominal range 438 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_BangBus"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_BangBus"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>1050</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_BangBus"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_BangBus"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>24.3408</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_BangBus"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>24.3408</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Bunsen: 450 L tank (6750 units), 100 L/100 km, nominal range 450 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bunsen"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bunsen"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>6750</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bunsen"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bunsen"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>49.8504</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bunsen"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>49.8504</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Dinghy: 50 L tank (750 units), 20 L/100 km, nominal range 250 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dinghy"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dinghy"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>750</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dinghy"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dinghy"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>36.7647</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dinghy"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>36.7647</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Dirtbike: 15 L tank (225 units), 6 L/100 km, nominal range 250 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dirtbike"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dirtbike"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>225</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dirtbike"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dirtbike"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>15.8824</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Dirtbike"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>15.8824</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Highwayman: 460 L tank (6900 units), 75 L/100 km, nominal range 613 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Highwayman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Highwayman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>6900</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Highwayman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Highwayman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>57.8803</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Highwayman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>57.8803</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Mule: 200 L tank (3000 units), 28 L/100 km, nominal range 714 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mule"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mule"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>3000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mule"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mule"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>41.1765</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mule"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>41.1765</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Prowler: 90 L tank (1350 units), 18 L/100 km, nominal range 500 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Prowler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Prowler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>1350</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Prowler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Prowler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>25.7552</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Prowler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>25.7552</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Roadkill: 1400 L tank (21000 units), 250 L/100 km, nominal range 560 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadkill"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadkill"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>21000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadkill"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadkill"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>128.999</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadkill"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>128.999</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Scytheman: 200 L tank (3000 units), 35 L/100 km, nominal range 571 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Scytheman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Scytheman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>3000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Scytheman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Scytheman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>31.5126</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Scytheman"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>31.5126</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Traveller: 70 L tank (1050 units), 14 L/100 km, nominal range 500 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Traveller"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Traveller"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>1050</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Traveller"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Traveller"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>16.4706</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Traveller"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>16.4706</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Bulldog: 1200 L tank (18000 units), 250 L/100 km, nominal range 480 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bulldog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bulldog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>18000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bulldog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bulldog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>172.335</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Bulldog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>172.335</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Charley: 20 L tank (300 units), 4.5 L/100 km, nominal range 444 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Charley"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Charley"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>300</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Charley"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Charley"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>10.2688</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Charley"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>10.2688</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Roadrunner: 150 L tank (2250 units), 25 L/100 km, nominal range 600 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadrunner"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadrunner"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>2250</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadrunner"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadrunner"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>40.3515</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Roadrunner"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>40.3515</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Snatcher: 80 L tank (1200 units), 10 L/100 km, nominal range 800 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Snatcher"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Snatcher"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>1200</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Snatcher"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Snatcher"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>16.0428</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Snatcher"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>16.0428</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Tango: 400 L tank (6000 units), 55 L/100 km, nominal range 727 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Tango"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Tango"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>6000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Tango"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Tango"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>28.8866</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Tango"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>28.8866</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Trawler: 1000 L tank (15000 units), 80 L/100 km, nominal range 1250 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Trawler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Trawler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>15000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Trawler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Trawler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>58.1771</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Trawler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>58.1771</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Wagon: 70 L tank (1050 units), 8 L/100 km, nominal range 875 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wagon"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wagon"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>1050</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wagon"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wagon"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>11.4467</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wagon"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>11.4467</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Wisent: 300 L tank (4500 units), 35 L/100 km, nominal range 857 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wisent"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wisent"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>4500</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wisent"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wisent"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>32.1691</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Wisent"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>32.1691</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Aircraft: fuel capacity plus launcher world-consumption multiplier -->
+	<!-- Frog: 500 L tank (7500 units), 300 L/100 km equivalent, nominal range 167 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Frog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Frog"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>7500</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Frog"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Frog"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>843.75</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Frog"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>843.75</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Toad: 1500 L tank (22500 units), 700 L/100 km equivalent, nominal range 214 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Toad"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Toad"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>22500</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Toad"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Toad"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>984.375</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Toad"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>984.375</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Mosquito: 700 L tank (10500 units), 200 L/100 km equivalent, nominal range 350 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mosquito"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mosquito"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>10500</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mosquito"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mosquito"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>3857.14</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Mosquito"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>3857.14</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Smuggler: 2000 L tank (30000 units), 100 L/100 km equivalent, nominal range 2000 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Smuggler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Smuggler"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>30000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Smuggler"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Smuggler"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>4400</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Smuggler"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>4400</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Warbird: 3000 L tank (45000 units), 400 L/100 km equivalent, nominal range 750 km -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Warbird"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Warbird"]/comps/li[@Class = "Vehicles.CompProperties_FueledTravel"]/fuelCapacity</xpath>
+			<value>
+				<fuelCapacity>45000</fuelCapacity>
+			</value>
+		</match>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Warbird"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Warbird"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]/fuelConsumptionWorldMultiplier</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>14794.5</fuelConsumptionWorldMultiplier>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/Vehicles.VehicleDef[defName = "VVE_Warbird"]/comps/li[@Class = "Vehicles.CompProperties_VehicleLauncher"]</xpath>
+			<value>
+				<fuelConsumptionWorldMultiplier>14794.5</fuelConsumptionWorldMultiplier>
+			</value>
+		</nomatch>
+	</Operation>
+</Patch>

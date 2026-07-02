@@ -1,14 +1,15 @@
-<?xml version='1.0' encoding='utf-8'?>
+<?xml version='1.0' encoding='UTF-8'?>
 <ModMetaData>
 	<name>[RealRim] Energy &amp; Generators</name>
 	<author>SIGSEGV11</author>
+	<modVersion>1.0.10</modVersion>
 	<packageId>sigsegv111.realrim.chemfuel</packageId>
 	<supportedVersions>
 		<li>1.6</li>
 	</supportedVersions>
 	<description>[RealRim] Energy &amp; Generators is a broad rebalance of RimWorld's early industrial power infrastructure.
 
-It rebuilds generators, alternators, motors, batteries, and related research around more explicit machinery. Vanilla power generation, Engine Industries engines, solar equipment, Dubs Skylights glass, Expanded Roofing solar roofing, and Vanilla Vehicles Expanded alternators are reworked into a more coherent progression, and if Dubs Rimefeller is loaded the mod also scales up its chemfuel and oil infrastructure while replacing liter-based UI labels with neutral unit labels.</description>
+It rebuilds generators, alternators, motors, batteries, renewable chemfuel synthesis, and related research around more explicit machinery. Vanilla power generation, Engine Industries engines, solar equipment, Dubs Skylights glass, Expanded Roofing solar roofing, and Vanilla Vehicles Expanded alternators and vehicle fuel systems are reworked into a more coherent progression. The quest-only Infinite chemreactor becomes a buildable 20 kW industrial synthesis plant with realistic energy losses and optional Water &amp; Pumps and Dubs Rimefeller integration.</description>
 	<modDependencies>
 		<li>
 			<packageId>Aoba.Motorization.Engine</packageId>
@@ -22,7 +23,7 @@ It rebuilds generators, alternators, motors, batteries, and related research aro
 			<packageId>Owlchemist.SimpleChains.Steel</packageId>
 			<displayName>Simple Chains: Steel</displayName>
 		</li>
-			<li>
+		<li>
 			<packageId>Dubwise.DubsSkylights</packageId>
 			<displayName>Dubs Skylights</displayName>
 		</li>
@@ -37,6 +38,8 @@ It rebuilds generators, alternators, motors, batteries, and related research aro
 		<li>UdderlyEvelyn.SoilRelocation</li>
 		<li>Mlie.ConsistentMapStone</li>
 		<li>UdderlyEvelyn.ConsistentMapStone</li>
+		<li>Dubwise.Rimefeller</li>
+		<li>sigsegv11.realrim.water</li>
 	</loadAfter>
 	<forceLoadAfter>
 		<li>Aoba.Motorization.Engine</li>
@@ -53,5 +56,6 @@ It rebuilds generators, alternators, motors, batteries, and related research aro
 		<li>UdderlyEvelyn.SoilRelocation</li>
 		<li>Mlie.ConsistentMapStone</li>
 		<li>UdderlyEvelyn.ConsistentMapStone</li>
+		<li>sigsegv11.realrim.water</li>
 	</forceLoadAfter>
 </ModMetaData>

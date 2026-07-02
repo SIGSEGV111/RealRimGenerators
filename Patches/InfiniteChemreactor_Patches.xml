@@ -1,0 +1,218 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Patch>
+	<!-- Convert the quest-only Infinite chemreactor into a normal production building. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/description</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/description</xpath>
+			<value>
+				<description>An electrically powered catalytic synthesis plant that turns captured atmospheric carbon and water-derived hydrogen into chemfuel. It consumes 20 kW and converts about 30% of that energy into fuel. Half of the input energy becomes heat in the room. When connected to a compatible heating network, another fifth is recovered there; otherwise that heat also enters the room. Without Dubs Rimefeller it dispenses chemfuel in batches. With Dubs Rimefeller it pumps production directly into connected chemfuel storage.</description>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<description>An electrically powered catalytic synthesis plant that turns captured atmospheric carbon and water-derived hydrogen into chemfuel. It consumes 20 kW and converts about 30% of that energy into fuel. Half of the input energy becomes heat in the room. When connected to a compatible heating network, another fifth is recovered there; otherwise that heat also enters the room. Without Dubs Rimefeller it dispenses chemfuel in batches. With Dubs Rimefeller it pumps production directly into connected chemfuel storage.</description>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/designationCategory</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/designationCategory</xpath>
+			<value>
+				<designationCategory>Production</designationCategory>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<designationCategory>Production</designationCategory>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/costList</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/costList</xpath>
+			<value>
+				<costList>
+					<Steel>300</Steel>
+					<Plasteel>50</Plasteel>
+					<ComponentIndustrial>12</ComponentIndustrial>
+				</costList>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<costList>
+					<Steel>300</Steel>
+					<Plasteel>50</Plasteel>
+					<ComponentIndustrial>12</ComponentIndustrial>
+				</costList>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/constructionSkillPrerequisite</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/constructionSkillPrerequisite</xpath>
+			<value>
+				<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<constructionSkillPrerequisite>10</constructionSkillPrerequisite>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/researchPrerequisites</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/researchPrerequisites</xpath>
+			<value>
+				<researchPrerequisites>
+					<li>RR_InfiniteChemreactor</li>
+				</researchPrerequisites>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<researchPrerequisites>
+					<li>RR_InfiniteChemreactor</li>
+				</researchPrerequisites>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/tickerType</xpath>
+		<match Class="PatchOperationReplace">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/tickerType</xpath>
+			<value>
+				<tickerType>Normal</tickerType>
+			</value>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<tickerType>Normal</tickerType>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- The vanilla quest version spawns chemfuel on a timer. The new component replaces that behavior. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[thingToSpawn = "Chemfuel"]</xpath>
+		<match Class="PatchOperationRemove">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[thingToSpawn = "Chemfuel"]</xpath>
+		</match>
+	</Operation>
+	<!-- Add a comps node only if the vanilla definition does not already have one. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]</xpath>
+			<value>
+				<comps/>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Zero is intentional: the custom component sets a dynamic 20 kW draw only while the reactor can run. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "CompProperties_Power" or @Class = "RimWorld.CompProperties_Power" or compClass = "CompPowerTrader"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "CompProperties_Power" or @Class = "RimWorld.CompProperties_Power" or compClass = "CompPowerTrader"]/basePowerConsumption</xpath>
+			<match Class="PatchOperationReplace">
+				<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "CompProperties_Power" or @Class = "RimWorld.CompProperties_Power" or compClass = "CompPowerTrader"]/basePowerConsumption</xpath>
+				<value>
+					<basePowerConsumption>0</basePowerConsumption>
+				</value>
+			</match>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "CompProperties_Power" or @Class = "RimWorld.CompProperties_Power" or compClass = "CompPowerTrader"]</xpath>
+				<value>
+					<basePowerConsumption>0</basePowerConsumption>
+				</value>
+			</nomatch>
+		</match>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+			<value>
+				<li Class="CompProperties_Power">
+					<compClass>CompPowerTrader</compClass>
+					<basePowerConsumption>0</basePowerConsumption>
+				</li>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "CompProperties_Flickable" or @Class = "RimWorld.CompProperties_Flickable"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+			<value>
+				<li Class="CompProperties_Flickable"/>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "CompProperties_Breakdownable" or @Class = "RimWorld.CompProperties_Breakdownable"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+			<value>
+				<li Class="CompProperties_Breakdownable"/>
+			</value>
+		</nomatch>
+	</Operation>
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "RealRim.Energy.CompProperties_InfiniteChemreactor"]</xpath>
+		<nomatch Class="PatchOperationAdd">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+			<value>
+				<li Class="RealRim.Energy.CompProperties_InfiniteChemreactor">
+					<units_per_day>225</units_per_day>
+					<input_power_watts>20000</input_power_watts>
+					<room_heat_kw>10</room_heat_kw>
+					<heating_network_kw>4</heating_network_kw>
+					<output_buffer_capacity>75</output_buffer_capacity>
+					<output_batch_units>25</output_batch_units>
+				</li>
+			</value>
+		</nomatch>
+	</Operation>
+	<!-- Optional Water & Pumps heat-network connection. -->
+	<Operation Class="PatchOperationFindMod">
+		<mods>
+			<li>[RealRim] Water &amp; Pumps</li>
+		</mods>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "RealRim.WaterAndPumps.CompProperties_FluidNode"]</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+				<value>
+					<li Class="RealRim.WaterAndPumps.CompProperties_FluidNode">
+						<networks>
+							<li>Heating</li>
+						</networks>
+						<valve>false</valve>
+					</li>
+				</value>
+			</nomatch>
+		</match>
+	</Operation>
+	<!-- Optional Rimefeller pipe connection. Detect the actual Rimefeller defs rather than requiring the mod. -->
+	<Operation Class="PatchOperationConditional">
+		<xpath>/Defs/ThingDef[defName = "FuelStorage"]/comps/li[@Class = "Rimefeller.CompProperties_StorageTank"]</xpath>
+		<match Class="PatchOperationConditional">
+			<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps/li[@Class = "Rimefeller.CompProperties_Pipe"]</xpath>
+			<nomatch Class="PatchOperationAdd">
+				<xpath>/Defs/ThingDef[defName = "InfiniteChemreactor"]/comps</xpath>
+				<value>
+					<li Class="Rimefeller.CompProperties_Pipe"/>
+				</value>
+			</nomatch>
+		</match>
+	</Operation>
+</Patch>

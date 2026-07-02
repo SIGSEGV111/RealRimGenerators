@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8" ?>
+<?xml version='1.0' encoding='UTF-8'?>
 <LanguageData>
 	<FuelStorage>Fuel Storage: {0} / {1} units</FuelStorage>
 	<TotalFuelStorage>Piped Fuel Storage: {0} units</TotalFuelStorage>

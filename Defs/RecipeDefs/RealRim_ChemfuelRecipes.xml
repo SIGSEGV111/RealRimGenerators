@@ -1,6 +1,5 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <Defs>
-
 	<RecipeDef>
 		<defName>RR_MakeChemfuelFromOrganicsBulk</defName>
 		<label>make chemfuel from organics x10</label>
@@ -9,7 +8,7 @@
 		<effectWorking>Cremate</effectWorking>
 		<soundWorking>Recipe_Cremate</soundWorking>
 		<workAmount>2500</workAmount>
-		<workSpeedStat>UnskilledLaborSpeed</workSpeedStat>
+		<workSpeedStat>GeneralLaborSpeed</workSpeedStat>
 		<allowMixingIngredients>true</allowMixingIngredients>
 		<ingredientValueGetterClass>IngredientValueGetter_Nutrition</ingredientValueGetterClass>
 		<ingredients>
@@ -57,5 +56,4 @@
 			<li>BiofuelRefinery</li>
 		</recipeUsers>
 	</RecipeDef>
-
 </Defs>

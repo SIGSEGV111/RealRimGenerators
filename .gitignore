@@ -1,0 +1,7 @@
+Source/bin/
+Source/obj/
+*.user
+*.suo
+*.tar.xz
+*.zip
+Assemblies
